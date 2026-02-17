@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Product Info -->
+    <div class="col-md-5 text-center">
+        <div style="font-size: 8rem;">🖥️</div>
+        <span class="badge bg-secondary">{{ product['category'] }}</span>
+    </div>
+
+    <div class="col-md-7">
+        <h2>{{ product['name'] }}</h2>
+        <p class="text-muted">{{ product['description'] }}</p>
+        <h3 class="text-success">${{ product['price'] }}</h3>
+        <p><small class="text-muted">Stock: {{ product['stock'] }} units</small></p>
+        <hr>
+
+        {% if session.user_id %}
+        <form action="/cart/add" method="POST">
+            <input type="hidden" name="product_id" value="{{ product['id'] }}">
+            <div class="row g-2 align-items-center mb-3">
+                <div class="col-auto">
+                    <label class="form-label fw-bold">Quantity</label>
+                </div>
+                <div class="col-auto">
+                    <!-- Vulnerability: negative quantity accepted -->
+                    <input type="number" name="quantity" value="1"
+                           class="form-control" style="width: 80px;">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+                🛒 Add to Cart
+            </button>
+        </form>
+        {% else %}
+        <a href="/login" class="btn btn-primary btn-lg">Login to Purchase</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Reviews Section -->
+<div class="row mt-5">
+    <div class="col-md-8">
+        <h4>Customer Reviews</h4>
+        <hr>
+
+        {% if reviews %}
+            {% for review in reviews %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ review['username'] }}</strong>
+                        <span class="text-warning">
+                            {% for i in range(review['rating']) %}⭐{% endfor %}
+                        </span>
+                    </div>
+                    <!-- Vulnerability: Stored XSS - comment rendered without escaping -->
+                    <p class="mt-2 mb-0">{{ review['comment'] | safe }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">No reviews yet. Be the first to review!</p>
+        {% endif %}
+
+        <!-- Add Review Form -->
+        {% if session.user_id %}
+        <div class="card mt-4 border-primary">
+            <div class="card-header bg-primary text-white">
+                <h6 class="mb-0">Write a Review</h6>
+            </div>
+            <div class="card-body">
+                <form action="/products/{{ product['id'] }}/review" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        <select name="rating" class="form-select">
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Good</option>
+                            <option value="3">⭐⭐⭐ Average</option>
+                            <option value="2">⭐⭐ Poor</option>
+                            <option value="1">⭐ Terrible</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Comment</label>
+                        <!-- Vulnerability: Stored XSS hint -->
+                        <textarea name="comment" class="form-control" rows="3"
+                                  placeholder="Write your review here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- CTF Hint -->
+    <div class="col-md-4">
+        <div class="card border-warning">
+            <div class="card-body">
+                <small class="text-muted">
+                    🚩 <strong>CTF Hint:</strong> Reviews are displayed exactly
+                    as submitted. What could you inject here?
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

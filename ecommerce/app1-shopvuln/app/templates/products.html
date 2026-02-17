@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">🗂️ Categories</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="/products" class="list-group-item list-group-item-action">
+                    All Products
+                </a>
+                <a href="/products?category=Electronics" 
+                   class="list-group-item list-group-item-action">
+                    💻 Electronics
+                </a>
+                <a href="/products?category=Accessories" 
+                   class="list-group-item list-group-item-action">
+                    🎧 Accessories
+                </a>
+            </div>
+        </div>
+
+        <!-- Price Filter -->
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">💰 Price Range</h6>
+            </div>
+            <div class="card-body">
+                <form action="/products" method="GET">
+                    <div class="mb-2">
+                        <label class="form-label small">Min Price</label>
+                        <input type="number" name="min_price" class="form-control form-control-sm"
+                               placeholder="0">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">Max Price</label>
+                        <input type="number" name="max_price" class="form-control form-control-sm"
+                               placeholder="1000">
+                    </div>
+                    <button type="submit" class="btn btn-dark btn-sm w-100">Filter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="col-md-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4>All Products
+                <span class="badge bg-secondary">{{ products|length }}</span>
+            </h4>
+            <select class="form-select w-auto" onchange="window.location=this.value">
+                <option value="/products">Sort by: Default</option>
+                <option value="/products?sort=price_asc">Price: Low to High</option>
+                <option value="/products?sort=price_desc">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for product in products %}
+            <div class="col">
+                <div class="card h-100 product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 3rem;">🖥️</div>
+                        <h6 class="card-title">{{ product['name'] }}</h6>
+                        <p class="card-text text-muted small">{{ product['description'] }}</p>
+                        <span class="badge bg-secondary small">{{ product['category'] }}</span>
+                        <p class="card-text mt-2">
+                            <span class="fs-5 fw-bold text-success">${{ product['price'] }}</span>
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">Stock: {{ product['stock'] }}</small>
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="/products/{{ product['id'] }}" 
+                           class="btn btn-primary btn-sm w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

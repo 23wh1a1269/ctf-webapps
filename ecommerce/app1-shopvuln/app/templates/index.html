@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="p-5 mb-4 bg-dark text-white rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">🛒 Welcome to ShopVuln</h1>
+        <p class="col-md-8 fs-4">Your one-stop shop for everything tech. Browse our latest products and deals.</p>
+        <a href="/products" class="btn btn-warning btn-lg">Shop Now</a>
+        <a href="/register" class="btn btn-outline-light btn-lg ms-2">Create Account</a>
+    </div>
+</div>
+
+<!-- Featured Products -->
+<h2 class="mb-4">Featured Products</h2>
+<div class="row row-cols-1 row-cols-md-4 g-4">
+    {% for product in products %}
+    <div class="col">
+        <div class="card h-100 product-card">
+            <div class="card-body text-center">
+                <div style="font-size: 3rem;">🖥️</div>
+                <h5 class="card-title">{{ product['name'] }}</h5>
+                <p class="card-text text-muted small">{{ product['description'] }}</p>
+                <p class="card-text">
+                    <span class="fs-5 fw-bold text-success">${{ product['price'] }}</span>
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="/products/{{ product['id'] }}" class="btn btn-primary w-100">View Product</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Categories Section -->
+<h2 class="mt-5 mb-4">Shop by Category</h2>
+<div class="row g-3">
+    <div class="col-md-4">
+        <a href="/products?category=Electronics" class="text-decoration-none">
+            <div class="card text-center p-4 bg-primary text-white">
+                <h4>💻 Electronics</h4>
+                <p class="mb-0">Laptops, phones, gadgets</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="/products?category=Accessories" class="text-decoration-none">
+            <div class="card text-center p-4 bg-success text-white">
+                <h4>🎧 Accessories</h4>
+                <p class="mb-0">Cables, cases, peripherals</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="/search" class="text-decoration-none">
+            <div class="card text-center p-4 bg-warning text-white">
+                <h4>🔍 Search All</h4>
+                <p class="mb-0">Find exactly what you need</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

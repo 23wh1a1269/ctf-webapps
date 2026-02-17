@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- Search Bar -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form action="/search" method="GET">
+                    <div class="input-group">
+                        <input type="text" name="q" class="form-control form-control-lg"
+                               placeholder="Search for products..."
+                               value="{{ query }}">
+                        <button class="btn btn-dark btn-lg" type="submit">
+                            🔍 Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- CTF Hint -->
+        <div class="card border-warning mb-4">
+            <div class="card-body text-center">
+                <small class="text-muted">
+                    🚩 <strong>CTF Hint:</strong> What happens when you search for 
+                    something... unexpected?
+                </small>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        {% if query %}
+        <h5 class="mb-3">
+            <!-- Vulnerability: Reflected XSS - query reflected without escaping -->
+            Results for: <strong>"{{ query | safe }}"</strong>
+            <span class="badge bg-secondary">{{ results|length }} found</span>
+        </h5>
+
+        {% if results %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for product in results %}
+            <div class="col">
+                <div class="card h-100 product-card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 2.5rem;">🖥️</div>
+                        <h6 class="card-title">{{ product['name'] }}</h6>
+                        <p class="card-text text-muted small">{{ product['description'] }}</p>
+                        <span class="badge bg-secondary small">{{ product['category'] }}</span>
+                        <p class="card-text mt-2">
+                            <span class="fs-5 fw-bold text-success">${{ product['price'] }}</span>
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="/products/{{ product['id'] }}"
+                           class="btn btn-primary btn-sm w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="alert alert-warning text-center">
+            <h5>No products found for "{{ query }}"</h5>
+            <p class="mb-0">Try a different search term.</p>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center text-muted mt-5">
+            <h1>🔍</h1>
+            <p>Enter a search term above to find products.</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

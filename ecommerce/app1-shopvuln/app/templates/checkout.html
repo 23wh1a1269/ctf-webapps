@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">💳 Checkout</h3>
+
+<div class="row">
+    <!-- Order Items -->
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Order Items</h6>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item['name'] }}</td>
+                            <td>{{ item['quantity'] }}</td>
+                            <td>${{ item['price'] }}</td>
+                            <td>${{ "%.2f"|format(item['price'] * item['quantity']) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Shipping Info -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Shipping Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" placeholder="John">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" placeholder="Doe">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control" placeholder="123 Main St">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">City</label>
+                        <input type="text" class="form-control" placeholder="New York">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">ZIP Code</label>
+                        <input type="text" class="form-control" placeholder="10001">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Summary -->
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Payment Summary</h6>
+            </div>
+            <div class="card-body">
+                <form action="/checkout" method="POST">
+                    <!-- Discount Code -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Discount Code</label>
+                        <div class="input-group">
+                            <input type="text" name="discount_code"
+                                   class="form-control"
+                                   placeholder="Enter code...">
+                            <button type="submit" class="btn btn-outline-secondary">
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span class="text-success">Free</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                        <span>Total</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            ✅ Place Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- CTF Hint -->
+        <div class="card mt-3 border-warning">
+            <div class="card-body">
+                <small class="text-muted">
+                    🚩 <strong>CTF Hint:</strong> Try discount codes —
+                    can they be reused multiple times?
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

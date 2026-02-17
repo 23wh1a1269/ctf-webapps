@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>⚙️ Admin Panel</h3>
+    <!-- CTF Flag revealed here -->
+    <span class="badge bg-danger fs-6">🚩 {{ flag }}</span>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white text-center p-3">
+            <h2>{{ users|length }}</h2>
+            <p class="mb-0">Total Users</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white text-center p-3">
+            <h2>{{ orders|length }}</h2>
+            <p class="mb-0">Total Orders</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-white text-center p-3">
+            <h2>{{ products|length }}</h2>
+            <p class="mb-0">Total Products</p>
+        </div>
+    </div>
+</div>
+
+<!-- Users Table -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white d-flex justify-content-between">
+        <h6 class="mb-0">👥 All Users</h6>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Password Hash</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user['id'] }}</td>
+                    <td>{{ user['username'] }}</td>
+                    <td>{{ user['email'] }}</td>
+                    <td>
+                        <span class="badge
+                            {% if user['role'] == 'admin' %}bg-danger
+                            {% else %}bg-primary{% endif %}">
+                            {{ user['role'] }}
+                        </span>
+                    </td>
+                    <!-- Vulnerability: exposes password hashes -->
+                    <td><code class="text-danger small">{{ user['password'] }}</code></td>
+                    <td>
+                        <form action="/admin/delete_user/{{ user['id'] }}"
+                              method="POST">
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Delete this user?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Orders Table -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <h6 class="mb-0">📦 All Orders</h6>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Username</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Invoice</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order['id'] }}</td>
+                    <td>{{ order['username'] }}</td>
+                    <td>${{ "%.2f"|format(order['total']) }}</td>
+                    <td>
+                        <span class="badge
+                            {% if order['status'] == 'completed' %}bg-success
+                            {% elif order['status'] == 'pending' %}bg-warning
+                            {% else %}bg-secondary{% endif %}">
+                            {{ order['status'] }}
+                        </span>
+                    </td>
+                    <td>{{ order['created_at'] }}</td>
+                    <td>
+                        <a href="/invoice/{{ order['id'] }}"
+                           class="btn btn-sm btn-outline-primary">
+                            📄 View
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Products Table -->
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between">
+        <h6 class="mb-0">🛍️ All Products</h6>
+        <a href="/admin/add_product" class="btn btn-sm btn-success">
+            + Add Product
+        </a>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product['id'] }}</td>
+                    <td>{{ product['name'] }}</td>
+                    <td>${{ product['price'] }}</td>
+                    <td>{{ product['stock'] }}</td>
+                    <td>{{ product['category'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

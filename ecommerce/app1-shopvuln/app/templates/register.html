@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">📝 Create an Account</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="/register" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control"
+                               placeholder="Choose a username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control"
+                               placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control"
+                               placeholder="Choose a password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Confirm Password</label>
+                        <input type="password" name="confirm_password" class="form-control"
+                               placeholder="Confirm your password" required>
+                    </div>
+
+                    <!-- Hidden role field - Mass Assignment vulnerability -->
+                    <!-- Vulnerability: user can change role to 'admin' via POST manipulation -->
+                    <input type="hidden" name="role" value="user">
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-dark btn-lg">Register</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center py-3">
+                <small>Already have an account? <a href="/login">Login here</a></small>
+            </div>
+        </div>
+
+        <!-- CTF Hint box -->
+        <div class="card mt-3 border-warning">
+            <div class="card-body text-center">
+                <small class="text-muted">
+                    🚩 <strong>CTF Hint:</strong> Look carefully at all form fields — 
+                    not everything visible is what it seems...
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

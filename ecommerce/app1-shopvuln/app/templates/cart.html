@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">🛒 Your Cart</h3>
+
+{% if items %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item['name'] }}</td>
+                            <td>${{ item['price'] }}</td>
+                            <td>{{ item['quantity'] }}</td>
+                            <td>${{ "%.2f"|format(item['price'] * item['quantity']) }}</td>
+                            <td>
+                                <form action="/cart/remove/{{ item['id'] }}" method="POST">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Order Summary</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <span>${{ "%.2f"|format(total) }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping</span>
+                    <span class="text-success">Free</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold fs-5">
+                    <span>Total</span>
+                    <span>${{ "%.2f"|format(total) }}</span>
+                </div>
+                <a href="/checkout" class="btn btn-success w-100 mt-3 btn-lg">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+
+        <!-- CTF Hint -->
+        <div class="card mt-3 border-warning">
+            <div class="card-body">
+                <small class="text-muted">
+                    🚩 <strong>CTF Hint:</strong> What happens if you add
+                    a product with a negative quantity?
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="text-center mt-5">
+    <h1>🛒</h1>
+    <h4>Your cart is empty</h4>
+    <a href="/products" class="btn btn-primary mt-3">Browse Products</a>
+</div>
+{% endif %}
+{% endblock %}

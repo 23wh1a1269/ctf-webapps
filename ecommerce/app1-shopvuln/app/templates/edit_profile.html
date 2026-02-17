@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h6 class="mb-0">✏️ Edit Profile</h6>
+                <a href="/profile" class="btn btn-sm btn-outline-light">Back</a>
+            </div>
+            <div class="card-body p-4">
+                <!-- Vulnerability: CSRF - no token in form -->
+                <form action="/profile/edit" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username"
+                               class="form-control"
+                               value="{{ user['username'] }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email"
+                               class="form-control"
+                               value="{{ user['email'] }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            New Password
+                            <small class="text-muted">(leave blank to keep current)</small>
+                        </label>
+                        <input type="password" name="password"
+                               class="form-control"
+                               placeholder="Enter new password">
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-dark btn-lg">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- CTF Hint -->
+        <div class="card mt-3 border-warning">
+            <div class="card-body text-center">
+                <small class="text-muted">
+                    🚩 <strong>CTF Hint:</strong> This form has no CSRF protection.
+                    Can you trick another user into submitting it?
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

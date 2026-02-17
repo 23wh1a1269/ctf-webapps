@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Profile Card -->
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body p-4">
+                <div style="font-size: 5rem;">👤</div>
+                <h4 class="mt-2">{{ user['username'] }}</h4>
+                <span class="badge {% if user['role'] == 'admin' %}bg-danger{% else %}bg-primary{% endif %} mb-2">
+                    {{ user['role'] | upper }}
+                </span>
+                <p class="text-muted">{{ user['email'] }}</p>
+                <hr>
+
+                <!-- Avatar Upload -->
+                <form action="/profile/avatar" method="POST"
+                      enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">
+                            Upload Avatar
+                        </label>
+                        <!-- Vulnerability: no file type restriction -->
+                        <input type="file" name="avatar"
+                               class="form-control form-control-sm">
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                        Upload
+                    </button>
+                </form>
+
+                <!-- CTF Hint -->
+                <div class="card mt-3 border-warning">
+                    <div class="card-body">
+                        <small class="text-muted">
+                            🚩 <strong>CTF Hint:</strong> Any file type
+                            accepted here?
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Details -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h6 class="mb-0">Account Details</h6>
+                <a href="/profile/edit" class="btn btn-sm btn-outline-light">
+                    ✏️ Edit
+                </a>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th width="30%">Username</th>
+                        <td>{{ user['username'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user['email'] }}</td>
+                    </tr>
+                    <tr>
+                        <th>Role</th>
+                        <td>
+                            <span class="badge {% if user['role'] == 'admin' %}bg-danger{% else %}bg-primary{% endif %}">
+                                {{ user['role'] }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Password Hash</th>
+                        <!-- Vulnerability: exposes password hash -->
+                        <td><code class="text-danger">{{ user['password'] }}</code></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0">Quick Links</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="/orders" class="list-group-item list-group-item-action">
+                    📦 My Orders
+                </a>
+                <a href="/cart" class="list-group-item list-group-item-action">
+                    🛒 My Cart
+                </a>
+                {% if user['role'] == 'admin' %}
+                <a href="/admin" class="list-group-item list-group-item-action text-danger">
+                    ⚙️ Admin Panel
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
